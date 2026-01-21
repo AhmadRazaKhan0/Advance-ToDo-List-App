@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advance ToDo List App</title>
+    <!-- Luxurious Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Moment JS for Real Time -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+    <!-- Confetti for Celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+    <!-- Luxurious Animated Background -->
+    <div id="bg-container"></div>
+
+    <div class="app-wrapper">
+        <header class="glass">
+            <div class="brand-area">
+                <h1>Advance ToDo List App</h1>
+                <p class="tagline">Elevate your daily productivity</p>
+            </div>
+            <div class="header-right">
+                <div class="date-clock-stack">
+                    <div id="real-time" class="clock">00:00:00</div>
+                    <div id="hijri-date" class="hijri-text">Loading date...</div>
+                </div>
+                <div class="util-btns">
+                    <button id="mute-toggle" class="util-btn" title="Toggle Sound">🔊</button>
+                    <button id="theme-toggle" class="util-btn" title="Toggle Theme">🌓</button>
+                </div>
+            </div>
+        </header>
+
+        <section class="stats-container">
+            <div class="stat-card glass">
+                <span class="label">📋 Total Tasks 📋</span>
+                <span id="stat-total" class="value">0</span>
+            </div>
+            <div class="stat-card glass">
+                <span class="label">⏳ Pending ⏳</span>
+                <span id="stat-active" class="value">0</span>
+            </div>
+            <div class="stat-card glass">
+                <span class="label">✅ Completed ✅</span>
+                <span id="stat-done" class="value">0</span>
+            </div>
+            <div class="stat-card glass highlight">
+                <span class="label">🔥 Winning Streak 🔥</span>
+                <span id="stat-streak" class="value">0</span>
+            </div>
+        </section>
+
+        <main class="main-layout">
+            <aside class="controls-pane">
+                <div class="glass" style="padding: 2rem;">
+                    <h3 class="card-title">✨ Create New Task ✨</h3>
+                    <div class="input-stack">
+                        <input type="text" id="todo-input" placeholder="What's need to be done? Press Enter"
+                            autocomplete="off">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem;">
+                            <select id="priority-select">
+                                <option value="low">🟢 Low Priority 🟢</option>
+                                <option value="medium" selected>🟡 Medium Priority 🟡</option>
+                                <option value="high">🔴 High Priority 🔴</option>
+                            </select>
+                            <select id="category-select">
+                                <option value="Personal">💜 Personal 💜</option>
+                                <option value="Work">💼 Work 💼</option>
+                                <option value="Health">💚 Health 💚</option>
+                                <option value="Shopping">🛒 Shopping 🛒</option>
+                                <option value="Ideas">💡 Ideas 💡</option>
+                            </select>
+                        </div>
+                        <button id="add-todo-btn" class="btn-add">Add Task</button>
+                    </div>
+                </div>
+
+                <div class="glass" style="padding: 2rem;">
+                    <h3 class="card-title">🛠 Sorting & Filter 🛠</h3>
+                    <div class="input-stack">
+                        <select id="sort-select">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="priority">By Priority</option>
+                        </select>
+                        <div class="filter-pills">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="active">Active</button>
+                            <button class="filter-btn" data-filter="done">Done</button>
+                            <button class="filter-btn" data-filter="starred">⭐ Starred ⭐</button>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="task-pane">
+                <div class="glass" style="padding: 1rem 2rem;">
+                    <input type="text" id="search-input" placeholder="Search tasks by title or category..."
+                        style="border: none; background: transparent; padding: 0.5rem 0;">
+                </div>
+                <div id="todo-list">
+                    <!-- Dynamic Task Elements -->
+                </div>
+            </section>
+        </main>
+
+        <section class="quote-box glass">
+            <p id="quote-text" class="quote-text">"Success is the sum of small efforts repeated day in and day out."</p>
+        </section>
+
+        <footer>
+            <p>Made with ❤️ by Ahmad Raza Khan</p>
+        </footer>
+    </div>
+
+    <!-- Hidden audio for tones -->
+    <audio id="sound-tap" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"></audio>
+    <audio id="sound-done" src="https://assets.mixkit.co/active_storage/sfx/2018/2018-preview.mp3"></audio>
+    <audio id="sound-delete" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio>
+
+    <div id="toast-container"></div>
+
+    <script src="apps.mjs" type="module"></script>
+</body>
+
+</html>
